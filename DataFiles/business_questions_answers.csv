@@ -1,0 +1,22 @@
+question,answer,query_logic
+Q1. Total delivered orders after cleaning,316981,COUNT(*) FROM clean_delivered_orders
+Q2. Net GMV ranking - Bengaluru (Rank 1),32123771.74,Delivered GMV by city + linked negative refund GMV
+Q2. Net GMV ranking - Mumbai (Rank 2),29164027.49,Delivered GMV by city + linked negative refund GMV
+Q2. Net GMV ranking - Gurugram (Rank 3),17017372.66,Delivered GMV by city + linked negative refund GMV
+Q2. Net GMV ranking - Hyderabad (Rank 4),16815852.52,Delivered GMV by city + linked negative refund GMV
+Q3. Night share of orders since launch,16.89%,Night delivered orders / total delivered orders * 100
+Q4. Night average order value,475.08,SUM(GMV) / COUNT(orders) WHERE period = 'Night'
+Q4. Day average order value,575.3,SUM(GMV) / COUNT(orders) WHERE period = 'Day'
+Q5. Night on-time delivery percentage,80.31%,COUNT(delivered_minutes <= promised_minutes) / COUNT(orders) * 100
+Q5. Day on-time delivery percentage,66.58%,COUNT(delivered_minutes <= promised_minutes) / COUNT(orders) * 100
+Q6. Night contribution margin per order,-24.36,SUM(total_contribution_margin) / SUM(delivered_orders)
+Q6. Day contribution margin per order,94.9,SUM(total_contribution_margin) / SUM(delivered_orders)
+Q7. City with most negative night margin per order,Hyderabad (₹-54.67),MIN(contribution_margin_per_order) WHERE hour_band = 'Night'
+Q8. Night repeat customer rate,85.72%,Customers with 2+ night orders / customers with 1+ night order * 100
+Q9. Night refund rate,2.72%,ABS(linked refund GMV) / delivered GMV * 100
+Q9. Day refund rate,1.81%,ABS(linked refund GMV) / delivered GMV * 100
+Q10. Duplicate order rows removed,3702,Count of repeated order_id rows after the first occurrence
+Q11. Raw rows with UTC timestamps,102224,COUNT(*) WHERE source_system = 'legacy_pos'
+Q12. Night orders per assigned user - free delivery,0.7467,Free delivery night orders / all assigned free delivery users
+Q12. Night orders per assigned user - control,0.6501,Control night orders / all assigned control users
+Q12. Percentage lift in free delivery group,14.85%,(Free delivery rate - Control rate) / Control rate * 100

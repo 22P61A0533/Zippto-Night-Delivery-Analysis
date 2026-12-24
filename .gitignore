@@ -1,0 +1,24 @@
+﻿# Exclude source and row-level datasets
+DataFiles/*
+!DataFiles/business_questions_answers.csv
+!DataFiles/cost_rider_by_hour.csv
+!DataFiles/cost_sheet.json
+!DataFiles/data_quality_report.csv
+!DataFiles/experiment_outcomes_summary.csv
+!DataFiles/experiment_signup_by_city.csv
+!DataFiles/experiment_signup_quartiles.csv
+!DataFiles/experiment_signup_summary.csv
+!DataFiles/experiment_statistical_tests.csv
+!DataFiles/experiment_weekly_results.csv
+!DataFiles/night_store_cost_summary.csv
+!DataFiles/night_vs_day_profitability.csv
+!DataFiles/store_night_cost_details.csv
+!DataFiles/unit_economics_by_city_hour.csv
+
+# Exclude database and Power BI file until data privacy is checked
+Other/*.db
+Zippto_Night_Delivery_Analysis.pbix
+
+# Exclude Python cache
+__pycache__/
+*.pyc

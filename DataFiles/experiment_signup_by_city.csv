@@ -1,0 +1,9 @@
+city,experiment_group,count,mean,median
+Bengaluru,control,7119,12.213513133867115,11.0
+Bengaluru,free_delivery,7255,17.354238456237077,19.0
+Gurugram,control,3798,16.368351764086363,18.0
+Gurugram,free_delivery,3729,16.409761330115312,14.0
+Hyderabad,control,3731,13.83623693379791,16.0
+Hyderabad,free_delivery,3727,16.126375100617118,14.0
+Mumbai,control,6254,12.791973137192198,10.0
+Mumbai,free_delivery,6387,15.413339596054486,15.0

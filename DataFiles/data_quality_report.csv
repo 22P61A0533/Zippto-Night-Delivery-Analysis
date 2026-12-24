@@ -1,0 +1,7 @@
+Stage,Rows,Description
+Original data,340249,Rows in the original orders.csv file
+After duplicate removal,336547,"Removed 3,702 duplicate order rows"
+After test-order removal,335647,Removed 900 test-order rows
+Final cleaned dataset,335647,"Clean records including delivered, refunded and cancelled orders"
+Delivered orders,316981,Delivered orders only
+Refund records,10005,Refund records kept separately

@@ -1,0 +1,368 @@
+
+============================================================
+FILE: cost_rider_by_hour.csv
+
+Rows: 24
+
+Columns: 2
+
+Column names: ['hour', 'rider_cost_per_order']
+
+
+Data types:
+hour                      int64
+rider_cost_per_order    float64
+
+
+First 5 rows:
+ hour  rider_cost_per_order
+    0                  58.0
+    1                  58.0
+    2                  58.0
+    3                  58.0
+    4                  42.0
+
+
+Missing values:
+hour                    0
+rider_cost_per_order    0
+
+
+============================================================
+FILE: customers.csv
+
+Rows: 42000
+
+Columns: 3
+
+Column names: ['customer_id', 'city', 'signup_date']
+
+
+Data types:
+customer_id    object
+city           object
+signup_date    object
+
+
+First 5 rows:
+customer_id      city signup_date
+    C000000 Bengaluru  2026-04-28
+    C000001    Mumbai  2026-02-14
+    C000002    Mumbai  2026-07-30
+    C000003    Mumbai  2026-06-20
+    C000004    Mumbai  2025-09-30
+
+
+Missing values:
+customer_id    0
+city           0
+signup_date    0
+
+
+============================================================
+FILE: experiment_assignment.csv
+
+Rows: 42000
+
+Columns: 3
+
+Column names: ['customer_id', 'experiment_group', 'assigned_at']
+
+
+Data types:
+customer_id         object
+experiment_group    object
+assigned_at         object
+
+
+First 5 rows:
+customer_id experiment_group assigned_at
+    C000000          control  2026-09-28
+    C000001    free_delivery  2026-09-28
+    C000002    free_delivery  2026-09-28
+    C000003    free_delivery  2026-09-28
+    C000004          control  2026-09-28
+
+
+Missing values:
+customer_id         0
+experiment_group    0
+assigned_at         0
+
+
+============================================================
+FILE: orders.csv
+
+Rows: 340249
+
+Columns: 15
+
+Column names: ['order_id', 'customer_id', 'store_id', 'rider_id', 'city', 'created_at', 'source_system', 'status', 'gmv', 'discount', 'delivery_fee', 'promo_code', 'promised_minutes', 'delivered_minutes', 'is_test']
+
+
+Data types:
+order_id              object
+customer_id           object
+store_id              object
+rider_id              object
+city                  object
+created_at            object
+source_system         object
+status                object
+gmv                  float64
+discount             float64
+delivery_fee         float64
+promo_code            object
+promised_minutes       int64
+delivered_minutes    float64
+is_test                 bool
+
+
+First 5 rows:
+order_id customer_id store_id rider_id       city           created_at source_system    status    gmv  discount  delivery_fee promo_code  promised_minutes  delivered_minutes  is_test
+O0070731     C035633   SGUR06  RGUR039   Gurugram 2026-08-24T13:17:47Z    legacy_pos DELIVERED 675.72       0.0          15.0        NaN                10               13.0    False
+O0281663     C000552   SMUM04  RMUM037     mumbai  2026-11-10 18:02:19           app DELIVERED 491.49       0.0          15.0        NaN                10                9.0    False
+O0129039     C001505   SBEN04  RBEN045  Bengaluru  2026-09-22 07:25:16           app DELIVERED 953.03       0.0          15.0        NaN                10               10.0    False
+O0012332     C028320   SBEN02  RBEN015 bengaluru   2026-08-04 12:01:43           app DELIVERED 881.92       0.0          15.0        NaN                10                9.0    False
+O0007271     C016718   SBEN04  RBEN038  Bengaluru  2026-08-09 14:55:58           app DELIVERED 668.43       0.0          15.0        NaN                10                7.0    False
+
+
+Missing values:
+order_id                  0
+customer_id               0
+store_id                  0
+rider_id                  0
+city                      0
+created_at                0
+source_system             0
+status                    0
+gmv                       0
+discount                  0
+delivery_fee              0
+promo_code           280899
+promised_minutes          0
+delivered_minutes     18921
+is_test                   0
+
+
+============================================================
+FILE: riders.csv
+
+Rows: 240
+
+Columns: 2
+
+Column names: ['rider_id', 'city']
+
+
+Data types:
+rider_id    object
+city        object
+
+
+First 5 rows:
+rider_id      city
+ RBEN000 Bengaluru
+ RBEN001 Bengaluru
+ RBEN002 Bengaluru
+ RBEN003 Bengaluru
+ RBEN004 Bengaluru
+
+
+Missing values:
+rider_id    0
+city        0
+
+
+============================================================
+FILE: stores.csv
+
+Rows: 28
+
+Columns: 3
+
+Column names: ['store_id', 'city', 'night_enabled']
+
+
+Data types:
+store_id         object
+city             object
+night_enabled      bool
+
+
+First 5 rows:
+store_id      city  night_enabled
+  SBEN00 Bengaluru           True
+  SBEN01 Bengaluru           True
+  SBEN02 Bengaluru           True
+  SBEN03 Bengaluru           True
+  SBEN04 Bengaluru          False
+
+
+Missing values:
+store_id         0
+city             0
+night_enabled    0
+
+
+COST SHEET JSON:
+
+{
+    "gross_margin_on_goods": 0.22,
+    "packaging_cost_per_order": 7.0,
+    "night_store_cost_per_store_per_night_inr": 2300.0,
+    "notes": "Net revenue = 22% of (GMV - discount) + delivery fee. Night store cost applies to night-enabled stores for every night (00:00-04:00 IST) since launch, spread over that store-night's orders."
+}
+
+README.md:
+# Zippto Night Delivery Analysis
+
+**India AI Open – Round 2 | Data Analyst (Build)**
+
+## Project Overview
+
+Zippto is a 10-minute grocery delivery application that launched midnight-to-4 AM delivery across four cities. This project analyzes whether night delivery is financially sustainable and whether offering free delivery increases customer engagement and ordering frequency.
+
+The analysis covers data quality, unit economics, 12 business questions, and a randomized free-delivery experiment.
+
+## Dataset Information
+
+The original dataset contains approximately 340,000 raw order rows across 16 weeks, beginning 3 August 2026.
+
+Dataset files include:
+
+- `orders.csv` – Raw order transactions, including delivered orders, refunds, discounts, delivery fees and timestamps.
+- `customers.csv` – Customer information.
+- `stores.csv` – Store information.
+- `riders.csv` – Rider information.
+- `experiment_assignment.csv` – Customer assignment to free-delivery and control groups.
+- `cost_sheet.json` – Gross margin, packaging and night store cost assumptions.
+- `cost_rider_by_hour.csv` – Rider cost by hour.
+- `questions.md` – The 12 business questions and analysis definitions.
+
+The dataset contains real-world data quality issues, including duplicate records, inconsistent city names, mixed UTC and IST timestamps, test orders and refund records.
+
+## Project Objectives
+
+1. Clean and validate the raw data.
+2. Calculate contribution margin by city and hour band.
+3. Answer all 12 business questions using SQL and Python.
+4. Evaluate the free-delivery experiment.
+5. Build an interactive Power BI dashboard.
+6. Prepare a one-page CFO recommendation memo.
+7. Document the use and validation of AI.
+
+## Project Structure
+
+```text
+Zippto_Night_Delivery_Analysis/
+│
+├── Python/
+│   └── Python analysis scripts
+│
+├── SQL/
+│   └── SQL queries
+│
+├── Data_Files/
+│   └── CSV and JSON datasets and outputs
+│
+├── Other/
+│   └── SQLite database and text files
+│
+├── Reports/
+│   ├── M6_CFO_Memo.docx
+│   ├── Zippto_Final_Report.docx
+│   └── Zippto_Final_Report.pdf
+│
+├── Zippto_Night_Delivery_Analysis.pbix
+└── README.md
+```
+
+## Analysis Modules
+
+### M1 – Data Quality
+- Identified and removed duplicate records.
+- Standardized city names.
+- Converted timestamps to IST.
+- Separated refunds from delivered orders.
+- Removed test orders.
+- Validated the cleaned datasets.
+
+### M2 – Unit Economics
+- Calculated net revenue and contribution margin.
+- Included rider, packaging and night store costs.
+- Compared night and day profitability.
+- Analyzed profitability by city and hour band.
+
+### M3 – Business Questions
+- Answered all 12 business questions.
+- Created SQL queries.
+- Compared SQL and Python results.
+
+### M4 – Experiment Analysis
+- Checked randomization and baseline balance.
+- Compared conversion, order frequency, AOV and contribution margin.
+- Calculated statistical significance and confidence intervals.
+- Examined weekly trends for possible novelty effects.
+
+### M5 – Power BI Dashboard
+- Created KPI cards and business performance charts.
+- Compared city-wise night delivery performance.
+- Visualized control versus free-delivery experiment results.
+- Included weekly experiment trends.
+
+### M6 – CFO Memo
+Prepared a business recommendation supported by financial and experimental evidence.
+
+### M7 – AI Judgment
+Documented where AI assisted the analysis, how outputs were validated and an example of an error identified during the work.
+
+## Key Findings
+
+- Total cleaned delivered orders: **316,981**.
+- Night delivered orders: **29,343**.
+- Night contribution margin: **-₹7,14,893.05**.
+- Night contribution margin per order: **-₹24.36**.
+- Non-night contribution margin per order: **₹94.90**.
+- Free delivery increased night orders per assigned user by approximately **14.85%**.
+- Free delivery also resulted in lower contribution margin per assigned user.
+
+## Tools and Technologies
+
+- Python
+- SQL
+- SQLite
+- Power BI
+- Excel
+
+## Conclusion
+
+The analysis indicates that night delivery is currently contribution-margin negative. Although free delivery increased ordering frequency and GMV per assigned user, it also worsened contribution margin per user.
+
+The findings do not support a universal free-delivery rollout without further cost optimization and targeted experimentation.
+
+
+questions.md:
+# Zippto Night Owl: the 12 business questions
+
+Definitions used in every question:
+- **Night** = orders placed between 00:00 and 04:00 **IST**. Everything else is **day**.
+- **Since launch** = orders placed on or after **28 September 2026, 00:00 IST** (night delivery launched in week 9).
+- Answer on **cleaned** data: delivered orders only, duplicates, test orders and city spellings fixed, timestamps in IST. Refunds are separate negative rows linked by `order_id`.
+- Costs come from `cost_sheet.json` and `cost_rider_by_hour.csv`.
+
+Put each answer, with the query that produced it, in your answer table.
+
+1. How many **delivered orders** are there after cleaning (all 16 weeks)?
+2. What is the **net GMV** (GMV minus refunds) by city since launch? Rank the cities.
+3. What **share of orders** since launch are night orders (%)?
+4. What is the **average order value** (GMV) of night orders and of day orders since launch?
+5. What is the **on-time %** (delivered within the promised minutes) for night and for day orders since launch?
+6. What is the **contribution margin per order** for night and for day orders since launch (net revenue after discounts, minus rider cost, packaging and night store cost, including store-nights with no orders)?
+7. Which **city** has the most negative contribution margin per night order?
+8. What is the **night repeat rate**: of customers with at least one night order since launch, what % placed 2 or more?
+9. What is the **refund rate** (refunded GMV as % of GMV) for night and for day orders since launch?
+10. How many **duplicate order rows** did you remove?
+11. How many **raw rows** have timestamps stamped in UTC?
+12. Experiment: how many **night orders per assigned user** did the free-delivery group and the control group place since launch, and what is the % lift?
+

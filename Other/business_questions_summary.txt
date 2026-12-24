@@ -1,0 +1,88 @@
+ZIPPTO NIGHT DELIVERY ANALYSIS
+M3 - BUSINESS QUESTIONS
+=======================================================
+
+Q1. Total delivered orders after cleaning
+Answer: 316981
+Query logic: COUNT(*) FROM clean_delivered_orders
+-------------------------------------------------------
+Q2. Net GMV ranking - Bengaluru (Rank 1)
+Answer: 32123771.74
+Query logic: Delivered GMV by city + linked negative refund GMV
+-------------------------------------------------------
+Q2. Net GMV ranking - Mumbai (Rank 2)
+Answer: 29164027.49
+Query logic: Delivered GMV by city + linked negative refund GMV
+-------------------------------------------------------
+Q2. Net GMV ranking - Gurugram (Rank 3)
+Answer: 17017372.66
+Query logic: Delivered GMV by city + linked negative refund GMV
+-------------------------------------------------------
+Q2. Net GMV ranking - Hyderabad (Rank 4)
+Answer: 16815852.52
+Query logic: Delivered GMV by city + linked negative refund GMV
+-------------------------------------------------------
+Q3. Night share of orders since launch
+Answer: 16.89%
+Query logic: Night delivered orders / total delivered orders * 100
+-------------------------------------------------------
+Q4. Night average order value
+Answer: 475.08
+Query logic: SUM(GMV) / COUNT(orders) WHERE period = 'Night'
+-------------------------------------------------------
+Q4. Day average order value
+Answer: 575.3
+Query logic: SUM(GMV) / COUNT(orders) WHERE period = 'Day'
+-------------------------------------------------------
+Q5. Night on-time delivery percentage
+Answer: 80.31%
+Query logic: COUNT(delivered_minutes <= promised_minutes) / COUNT(orders) * 100
+-------------------------------------------------------
+Q5. Day on-time delivery percentage
+Answer: 66.58%
+Query logic: COUNT(delivered_minutes <= promised_minutes) / COUNT(orders) * 100
+-------------------------------------------------------
+Q6. Night contribution margin per order
+Answer: -24.36
+Query logic: SUM(total_contribution_margin) / SUM(delivered_orders)
+-------------------------------------------------------
+Q6. Day contribution margin per order
+Answer: 94.9
+Query logic: SUM(total_contribution_margin) / SUM(delivered_orders)
+-------------------------------------------------------
+Q7. City with most negative night margin per order
+Answer: Hyderabad (₹-54.67)
+Query logic: MIN(contribution_margin_per_order) WHERE hour_band = 'Night'
+-------------------------------------------------------
+Q8. Night repeat customer rate
+Answer: 85.72%
+Query logic: Customers with 2+ night orders / customers with 1+ night order * 100
+-------------------------------------------------------
+Q9. Night refund rate
+Answer: 2.72%
+Query logic: ABS(linked refund GMV) / delivered GMV * 100
+-------------------------------------------------------
+Q9. Day refund rate
+Answer: 1.81%
+Query logic: ABS(linked refund GMV) / delivered GMV * 100
+-------------------------------------------------------
+Q10. Duplicate order rows removed
+Answer: 3702
+Query logic: Count of repeated order_id rows after the first occurrence
+-------------------------------------------------------
+Q11. Raw rows with UTC timestamps
+Answer: 102224
+Query logic: COUNT(*) WHERE source_system = 'legacy_pos'
+-------------------------------------------------------
+Q12. Night orders per assigned user - free delivery
+Answer: 0.7467
+Query logic: Free delivery night orders / all assigned free delivery users
+-------------------------------------------------------
+Q12. Night orders per assigned user - control
+Answer: 0.6501
+Query logic: Control night orders / all assigned control users
+-------------------------------------------------------
+Q12. Percentage lift in free delivery group
+Answer: 14.85%
+Query logic: (Free delivery rate - Control rate) / Control rate * 100
+-------------------------------------------------------
