@@ -116,8 +116,13 @@ cities = sorted(night_day["city"].unique().tolist())
 selected_cities = st.sidebar.multiselect(
     "Select Cities",
     options=cities,
-    default=cities
+    default=cities,
+    key="city_filter_v2"
 )
+
+# If no city is selected, use all cities
+if not selected_cities:
+    selected_cities = cities
 
 # DAY / NIGHT FILTER
 
@@ -128,8 +133,13 @@ periods = ["Day", "Night"]
 selected_periods = st.sidebar.multiselect(
     "Select Delivery Period",
     options=periods,
-    default=periods
+    default=periods,
+    key="period_filter_v2"
 )
+
+# If no period is selected, use both Day and Night
+if not selected_periods:
+    selected_periods = periods
 
 # EXPERIMENT GROUP FILTER
 
@@ -140,22 +150,13 @@ groups = ["Control", "Free Delivery"]
 selected_groups = st.sidebar.multiselect(
     "Select Experiment Group",
     options=groups,
-    default=groups
+    default=groups,
+    key="experiment_filter_v2"
 )
 
-# VALIDATE FILTERS
-
-if not selected_cities:
-    st.warning("Please select at least one city.")
-    st.stop()
-
-if not selected_periods:
-    st.warning("Please select Day, Night, or both.")
-    st.stop()
-
+# If no experiment group is selected, use both groups
 if not selected_groups:
-    st.warning("Please select at least one experiment group.")
-    st.stop()
+    selected_groups = groups
 
 # --------------------------------------------------
 # APPLY FILTERS
